@@ -144,13 +144,13 @@ export const projectsByLang: Record<Lang, FeaturedProject[]> = {
       subtitle: 'Gestion des cartes patentes du Marché Central de Kinshasa',
       type: 'professional',
       description:
-        'Système de gestion des cartes patentes pour l\'attribution et le renouvellement des étallages au marché central de Kinshasa.',
+        'Système de gestion des cartes patentes pour l\'attribution et le renouvellement des étalages au marché central de Kinshasa.',
       technologies: ['Laravel', 'Blade', 'MySQL', 'Bootstrap'],
       modules: [
         'Vente de cartes patentes',
         'Renouvellement annuel',
         'Fiches de recensement des commerçants',
-        'Gestion des étallages',
+        'Gestion des étalages',
         'Rapports de revenus',
       ],
       role: 'Frontend Blade (Laravel monolithique)',
@@ -158,7 +158,7 @@ export const projectsByLang: Record<Lang, FeaturedProject[]> = {
       demoUrl: 'https://patente.hologram.cd/login',
       details: {
         problem:
-          'L\'attribution des étallages était manuelle et papier, causant des pertes de données et des conflits d\'attribution.',
+          'L\'attribution des étalages était manuelle et papier, causant des pertes de données et des conflits d\'attribution.',
         solution:
           'Système centralisé avec enregistrement numérique, suivi des renouvellements et génération automatique des cartes.',
         architecture:
