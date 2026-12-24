@@ -28,10 +28,12 @@ export class App {
     if (savedLang === 'fr' || savedLang === 'en') {
       this.currentLang = savedLang;
     }
+    document.documentElement.lang = this.currentLang;
   }
 
   protected setLanguage(lang: Lang): void {
     this.currentLang = lang;
+    document.documentElement.lang = lang;
     localStorage.setItem(this.languageStorageKey, lang);
   }
 

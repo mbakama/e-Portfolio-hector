@@ -82,18 +82,16 @@
                     class="rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-center text-sm text-slate-200 transition hover:bg-white/10"
                     >{{ text().liveDemo }}</a
                   >
-                } @else {
-                  <span
-                    class="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-center text-sm text-slate-500 cursor-not-allowed"
-                    title="Lien disponible prochainement"
-                    >{{ text().liveDemo }}</span
+                }
+                @if (project.githubUrl) {
+                  <a
+                    [href]="project.githubUrl"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-center text-sm text-slate-200 transition hover:bg-white/10"
+                    >{{ text().github }}</a
                   >
                 }
-                <a
-                  href="#"
-                  class="rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-center text-sm text-slate-200 transition hover:bg-white/10"
-                  >{{ text().github }}</a
-                >
                 <button
                   type="button"
                   (click)="toggleDetails(i)"
@@ -265,18 +263,16 @@
                       class="rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-center text-sm text-slate-200 transition hover:bg-white/10"
                       >{{ text().liveDemo }}</a
                     >
-                  } @else {
-                    <span
-                      class="rounded-lg border border-white/10 bg-white/5 px-3 py-2 text-center text-sm text-slate-500 cursor-not-allowed"
-                      title="Lien disponible prochainement"
-                      >{{ text().liveDemo }}</span
+                  }
+                  @if (project.githubUrl) {
+                    <a
+                      [href]="project.githubUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-center text-sm text-slate-200 transition hover:bg-white/10"
+                      >{{ text().github }}</a
                     >
                   }
-                  <a
-                    href="#"
-                    class="rounded-lg border border-white/15 bg-white/5 px-3 py-2 text-center text-sm text-slate-200 transition hover:bg-white/10"
-                    >{{ text().github }}</a
-                  >
                   <button
                     type="button"
                     (click)="toggleDetails(personalOffset() + i)"

@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
+import { i18n } from './data/i18n';
 
 describe('App', () => {
   beforeEach(async () => {
@@ -18,6 +19,6 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, portfolio-1');
+    expect(compiled.querySelector('h1')?.textContent).toContain(i18n.fr.heroTitle);
   });
 });

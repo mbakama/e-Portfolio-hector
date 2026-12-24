@@ -18,6 +18,7 @@ export type FeaturedProject = {
   role: string; // e.g. "Full-Stack" or "Frontend"
   metrics: string;
   demoUrl?: string;
+  githubUrl?: string;
   details: {
     problem: string;
     solution: string;
@@ -38,7 +39,7 @@ export type ExperienceItem = {
 export type Repo = {
   name: string;
   description: string;
-  stars: string;
+  url: string;
 };
 
 export type I18nText = {
