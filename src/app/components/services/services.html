@@ -1,0 +1,17 @@
+<section class="section bg-[var(--gris)]">
+  <div class="conteneur grid items-center gap-14 lg:grid-cols-[5fr_7fr]">
+    <div class="flex flex-col gap-6">
+      <h2 class="titre">{{ text().servicesTitle }}</h2>
+      <p class="texte">{{ text().servicesText }}</p>
+      <a href="#contact" class="bouton self-start">{{ text().sayHello }}</a>
+    </div>
+    <div class="flex flex-col gap-5">
+      @for (service of text().services; track service.title) {
+        <article class="rounded-lg bg-white px-7 py-6">
+          <h3 class="text-xl font-semibold">{{ service.title }}</h3>
+          <p class="mt-2 text-[15px] leading-relaxed text-[var(--doux)]">{{ service.text }}</p>
+        </article>
+      }
+    </div>
+  </div>
+</section>

@@ -1,6 +1,5 @@
-import { Component, input, output } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import type { Lang, NavLink, I18nText } from '../../types';
-import { profile } from '../../data/profile';
 
 @Component({
   selector: 'app-header',
@@ -12,9 +11,17 @@ export class Header {
   readonly currentLang = input.required<Lang>();
   readonly navLinks = input.required<NavLink[]>();
   readonly langChange = output<Lang>();
-  protected readonly resumeUrl = profile.resumeUrl;
+  protected readonly menuOpen = signal(false);
 
   protected setLanguage(lang: Lang): void {
     this.langChange.emit(lang);
+  }
+
+  protected toggleMenu(): void {
+    this.menuOpen.update((open) => !open);
+  }
+
+  protected closeMenu(): void {
+    this.menuOpen.set(false);
   }
 }

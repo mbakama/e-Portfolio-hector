@@ -1,18 +1,16 @@
 @if (repos().length) {
-<section class="mb-20">
-  <h2 class="mb-2 text-2xl font-semibold text-white md:text-3xl">{{ text().openSourceTitle }}</h2>
-  <p class="mb-6 text-slate-400">{{ text().openSourceSubtitle }}</p>
-  <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-    @for (repo of repos(); track repo.name) {
-      <article class="rounded-xl border border-white/10 bg-slate-950/70 p-5">
-        <h3 class="text-base font-semibold text-slate-100">
-          <a [href]="repo.url" target="_blank" rel="noopener noreferrer" class="hover:text-white">{{
-            repo.name
-          }}</a>
-        </h3>
-        <p class="mt-2 text-sm text-slate-400">{{ repo.description }}</p>
-      </article>
-    }
-  </div>
-</section>
+  <section class="conteneur pb-[110px]">
+    <h2 class="titre titre-centre">{{ text().openSourceTitle }}</h2>
+    <p class="sous-titre">{{ text().openSourceSubtitle }}</p>
+    <div class="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      @for (repo of repos(); track repo.name) {
+        <article class="rounded-lg bg-white p-6 shadow-[0_10px_30px_rgba(11,21,48,0.07)]">
+          <h3 class="text-lg font-semibold">
+            <a [href]="repo.url" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--roi)]">{{ repo.name }}</a>
+          </h3>
+          <p class="mt-2 text-[15px] text-[var(--doux)]">{{ repo.description }}</p>
+        </article>
+      }
+    </div>
+  </section>
 }

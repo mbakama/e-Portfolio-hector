@@ -10,11 +10,12 @@ import { profile } from '../../data/profile';
 export class Contact {
   readonly text = input.required<I18nText>();
   protected readonly profile = profile;
+  protected readonly linkedinHandle = profile.linkedinUrl.replace(/\/+$/, '').split('/').pop() ?? '';
 
   // Le site n'a pas de serveur : le bouton ouvre la messagerie du visiteur avec le message prérempli.
-  protected send(name: string, email: string, message: string): void {
-    const subject = encodeURIComponent(`Portfolio : message de ${name}`);
+  protected send(name: string, email: string, subject: string, message: string): void {
+    const title = encodeURIComponent(subject || `Portfolio : message de ${name}`);
     const body = encodeURIComponent(`${message}\n\n${name}${email ? ` <${email}>` : ''}`);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:${profile.email}?subject=${title}&body=${body}`;
   }
 }

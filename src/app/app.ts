@@ -12,16 +12,18 @@ import { Projects } from './components/projects/projects';
 import { Experience } from './components/experience/experience';
 import { OpenSource } from './components/open-source/open-source';
 import { Contact } from './components/contact/contact';
+import { Services } from './components/services/services';
 
 @Component({
   selector: 'app-root',
-  imports: [Header, Hero, Skills, Projects, Experience, OpenSource, Contact],
+  imports: [Header, Hero, Skills, Projects, Experience, Services, OpenSource, Contact],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
 export class App {
   private readonly languageStorageKey = 'portfolio-language';
   protected currentLang: Lang = 'fr';
+  protected readonly year = new Date().getFullYear();
 
   constructor() {
     const savedLang = localStorage.getItem(this.languageStorageKey);

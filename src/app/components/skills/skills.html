@@ -1,22 +1,22 @@
-<section id="skills" class="mb-20">
-  <h2 class="mb-2 text-2xl font-semibold text-white md:text-3xl">{{ text().stackTitle }}</h2>
-  <p class="mb-8 max-w-3xl text-slate-400">{{ text().stackSubtitle }}</p>
-  <div class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-    @for (group of techGroups(); track group.category) {
-      <article
-        class="rounded-2xl border border-white/10 bg-slate-950/70 p-5 shadow-lg shadow-black/20 backdrop-blur-sm transition hover:border-blue-300/30"
-      >
-        <h3 class="text-lg font-semibold text-slate-100">{{ group.category }}</h3>
-        <p class="mt-2 text-sm text-slate-400">{{ group.summary }}</p>
-        <div class="mt-4 flex flex-wrap gap-2">
-          @for (item of group.items; track item) {
-            <span
-              class="rounded-md border border-blue-400/20 bg-blue-500/10 px-2.5 py-1 text-xs text-blue-200"
-              >{{ item }}</span
-            >
-          }
-        </div>
-      </article>
-    }
+<section id="savoir-faire" class="section bg-[var(--gris)]">
+  <div class="conteneur grid items-center gap-14 lg:grid-cols-[5fr_7fr]">
+    <div class="flex flex-col gap-6">
+      <h2 class="titre">{{ text().skillsTitle }}</h2>
+      <p class="texte">{{ text().skillsP1 }}</p>
+      <p class="texte">{{ text().skillsP2 }}</p>
+    </div>
+    <div class="grid gap-6 sm:grid-cols-2">
+      @for (group of techGroups(); track group.category; let i = $index; let last = $last) {
+        <article
+          class="flex flex-col gap-4 rounded-lg bg-white p-7 shadow-[0_6px_20px_rgba(11,21,48,0.04)]"
+          [class.pleine-largeur]="last && techGroups().length % 2 === 1"
+        >
+          <span class="pastille" aria-hidden="true">{{ i + 1 }}</span>
+          <h3 class="text-xl font-semibold">{{ group.category }}</h3>
+          <p class="text-[15px] leading-relaxed text-[var(--doux)]">{{ group.summary }}</p>
+          <p class="text-[15px] font-medium text-[var(--nuit)]">{{ group.items.join(', ') }}</p>
+        </article>
+      }
+    </div>
   </div>
 </section>

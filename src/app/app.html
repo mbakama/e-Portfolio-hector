@@ -1,24 +1,56 @@
-<div class="mx-auto max-w-7xl px-6 pb-16 pt-6 text-slate-100 lg:px-10">
-  <app-header
-    [text]="text"
-    [currentLang]="currentLang"
-    [navLinks]="navLinks"
-    (langChange)="setLanguage($event)"
-  />
+<app-header [text]="text" [currentLang]="currentLang" [navLinks]="navLinks" (langChange)="setLanguage($event)" />
 
-  <app-hero [text]="text" />
+<main>
+  <app-hero [text]="text" [projects]="projects" />
 
   <app-skills [text]="text" [techGroups]="techGroups" />
 
   <app-projects [text]="text" [projects]="projects" />
 
+  <section class="bg-[var(--nuit)] px-4 py-24 text-center text-white">
+    <h2 class="titre mx-auto max-w-[720px]">{{ text.ctaTitle }}<br />{{ text.ctaTitle2 }}</h2>
+    <p class="mx-auto mb-9 mt-5 max-w-[560px] text-[17px] leading-relaxed text-[#c6cce0]">{{ text.ctaText }}</p>
+    <a href="#contact" class="bouton bouton-or">
+      {{ text.ctaButton }}
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M5 12h14m-5-5 5 5-5 5" />
+      </svg>
+    </a>
+  </section>
+
   <app-experience [text]="text" [experiences]="experiences" />
+
+  <app-services [text]="text" />
 
   <app-open-source [text]="text" [repos]="openSourceRepos" />
 
   <app-contact [text]="text" />
+</main>
 
-  <footer class="border-t border-white/10 pt-6 text-center text-sm text-slate-400">
-    {{ text.footer }}
-  </footer>
-</div>
+<footer class="bg-[var(--nuit)] text-white">
+  <div class="conteneur flex flex-wrap items-center justify-between gap-6 py-9">
+    <a href="#accueil" class="flex items-center gap-3 text-2xl font-semibold">
+      <span class="logo-rond logo-petit" aria-hidden="true">H</span>
+      Hector
+    </a>
+    <nav class="flex flex-wrap gap-7 text-[15px] text-[#c6cce0]" aria-label="Pied de page">
+      @for (link of navLinks; track link.key) {
+        <a [href]="'#' + link.key" class="hover:text-white">{{ link.label }}</a>
+      }
+      <a href="#contact" class="hover:text-white">{{ text.contactCta }}</a>
+    </nav>
+    <p class="text-sm text-[#c6cce0]">© {{ year }} {{ text.footerRights }}</p>
+  </div>
+  <p class="px-4 pb-7 text-center text-[13px] text-[#8e97b3]">
+    <a
+      href="https://www.figma.com/fr-fr/communaute/file/1170206889562959306/picto-personal-portfolio-free-template-community"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="underline hover:text-white"
+      >{{ text.footerCredit }}</a
+    >,
+    <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">{{
+      text.footerLicense
+    }}</a>
+  </p>
+</footer>

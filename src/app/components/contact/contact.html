@@ -1,48 +1,85 @@
-<section id="contact" class="mb-14 rounded-2xl border border-white/10 bg-slate-950/70 p-6">
-  <h2 class="mb-5 text-2xl font-semibold text-white md:text-3xl">{{ text().contactTitle }}</h2>
-  @if (profile.email) {
-    <form class="grid gap-4 md:grid-cols-2" (submit)="$event.preventDefault(); send(name.value, email.value, message.value)">
-      <input
-        #name
-        type="text"
-        required
-        [placeholder]="text().contactName"
-        class="rounded-xl border border-white/15 bg-slate-900/70 px-4 py-3 text-sm outline-none ring-0 transition placeholder:text-slate-500 focus:border-blue-400/40"
-      />
-      <input
-        #email
-        type="email"
-        [placeholder]="text().contactEmail"
-        class="rounded-xl border border-white/15 bg-slate-900/70 px-4 py-3 text-sm outline-none ring-0 transition placeholder:text-slate-500 focus:border-blue-400/40"
-      />
-      <textarea
-        #message
-        rows="4"
-        required
-        [placeholder]="text().contactMessage"
-        class="md:col-span-2 rounded-xl border border-white/15 bg-slate-900/70 px-4 py-3 text-sm outline-none transition placeholder:text-slate-500 focus:border-blue-400/40"
-      ></textarea>
-      <button
-        type="submit"
-        class="md:col-span-2 rounded-xl bg-gradient-to-r from-blue-500 to-violet-500 px-4 py-3 text-sm font-semibold text-white transition hover:brightness-110"
-      >
-        {{ text().sendMessage }}
-      </button>
-    </form>
-  }
-  <div class="mt-6 flex flex-wrap gap-5 text-sm text-slate-300">
+<section id="contact" class="conteneur section">
+  <div class="carte grid gap-14 px-6 py-10 sm:p-12 lg:grid-cols-[5fr_7fr] lg:p-[60px]">
+    <div class="flex flex-col gap-7">
+      <h2 class="titre">{{ text().contactTitle }}</h2>
+      <p class="texte">{{ text().contactText }}</p>
+
+      <div class="flex items-center gap-4">
+        <span class="pastille" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z" />
+            <circle cx="12" cy="9" r="2.5" />
+          </svg>
+        </span>
+        <div>
+          <p class="text-sm text-[var(--pale)]">{{ text().contactAddressLabel }}</p>
+          <p class="font-semibold">{{ text().contactAddress }}</p>
+        </div>
+      </div>
+
+      @if (profile.email) {
+        <div class="flex items-center gap-4">
+          <span class="pastille" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 6 9-6" />
+            </svg>
+          </span>
+          <div>
+            <p class="text-sm text-[var(--pale)]">{{ text().contactEmailLabel }}</p>
+            <a [href]="'mailto:' + profile.email" class="font-semibold hover:text-[var(--roi)]">{{ profile.email }}</a>
+          </div>
+        </div>
+      }
+
+      @if (profile.linkedinUrl) {
+        <div class="flex items-center gap-4">
+          <span class="pastille" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <rect x="3" y="3" width="18" height="18" rx="3" />
+              <path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7" />
+            </svg>
+          </span>
+          <div>
+            <p class="text-sm text-[var(--pale)]">{{ text().contactLinkedinLabel }}</p>
+            <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer" class="font-semibold hover:text-[var(--roi)]">{{
+              linkedinHandle
+            }}</a>
+          </div>
+        </div>
+      }
+    </div>
+
     @if (profile.email) {
-      <a [href]="'mailto:' + profile.email" class="transition hover:text-white">Email</a>
-    }
-    @if (profile.linkedinUrl) {
-      <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer" class="transition hover:text-white"
-        >LinkedIn</a
+      <form
+        class="flex flex-col gap-5"
+        (submit)="$event.preventDefault(); send(name.value, email.value, subject.value, message.value)"
       >
-    }
-    @if (profile.githubUrl) {
-      <a [href]="profile.githubUrl" target="_blank" rel="noopener noreferrer" class="transition hover:text-white"
-        >GitHub</a
-      >
+        <p class="text-base text-[var(--doux)]">{{ text().contactFormIntro }}</p>
+        <label class="champ">{{ text().contactName }}<input #name type="text" name="name" required autocomplete="name" /></label>
+        <label class="champ">{{ text().contactEmail }}<input #email type="email" name="email" autocomplete="email" /></label>
+        <label class="champ">{{ text().contactSubject }}<input #subject type="text" name="subject" /></label>
+        <label class="champ">{{ text().contactMessage }}<textarea #message name="message" rows="3" required></textarea></label>
+        <button type="submit" class="bouton self-start">
+          {{ text().sendMessage }}
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14m-5-5 5 5-5 5" />
+          </svg>
+        </button>
+      </form>
+    } @else {
+      <div class="flex flex-col items-start justify-center gap-6 rounded-lg bg-[var(--gris)] p-8">
+        <p class="text-lg text-[var(--doux)]">{{ text().contactFormIntro }}</p>
+        <p class="text-lg font-medium">{{ text().contactNoEmail }}</p>
+        @if (profile.linkedinUrl) {
+          <a [href]="profile.linkedinUrl" target="_blank" rel="noopener noreferrer" class="bouton">
+            LinkedIn
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9" />
+            </svg>
+          </a>
+        }
+      </div>
     }
   </div>
 </section>

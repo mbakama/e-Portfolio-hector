@@ -1,55 +1,73 @@
-<header
-  class="sticky top-4 z-40 mb-14 rounded-2xl border border-white/10 bg-slate-950/60 px-4 py-3 shadow-2xl shadow-blue-900/10 backdrop-blur-xl"
->
-  <nav class="flex items-center justify-between gap-4">
-    <div class="flex items-center gap-3">
-      <div class="h-10 w-10 rounded-lg bg-gradient-to-br from-blue-500/90 to-violet-500/80"></div>
-      <div>
-        <p class="text-xs uppercase tracking-[0.18em] text-slate-400">Portfolio</p>
-        <p class="text-sm font-semibold text-slate-100">{{ text().profileTitle }}</p>
-      </div>
-    </div>
-    <ul class="hidden items-center gap-5 text-sm text-slate-300 md:flex">
-      @for (link of navLinks(); track link.key) {
-        <li>
-          <a class="transition hover:text-white" [href]="'#' + link.key">{{ link.label }}</a>
-        </li>
-      }
-    </ul>
-    <div class="flex items-center gap-2">
-      <button
-        type="button"
-        (click)="setLanguage('fr')"
-        class="rounded-md border px-2 py-1 text-xs transition"
-        [class.border-blue-400]="currentLang() === 'fr'"
-        [class.bg-blue-500/20]="currentLang() === 'fr'"
-        [class.text-blue-200]="currentLang() === 'fr'"
-        [class.border-white/20]="currentLang() !== 'fr'"
-        [class.text-slate-300]="currentLang() !== 'fr'"
-      >
-        FR
-      </button>
-      <button
-        type="button"
-        (click)="setLanguage('en')"
-        class="rounded-md border px-2 py-1 text-xs transition"
-        [class.border-blue-400]="currentLang() === 'en'"
-        [class.bg-blue-500/20]="currentLang() === 'en'"
-        [class.text-blue-200]="currentLang() === 'en'"
-        [class.border-white/20]="currentLang() !== 'en'"
-        [class.text-slate-300]="currentLang() !== 'en'"
-      >
-        EN
-      </button>
-      @if (resumeUrl) {
-        <a
-          class="rounded-lg border border-blue-400/30 bg-blue-500/20 px-4 py-2 text-sm font-medium text-blue-200 transition hover:bg-blue-500/30"
-          [href]="resumeUrl"
-          target="_blank"
-          rel="noopener noreferrer"
-          >{{ text().resume }}</a
+<header class="sticky top-0 z-40 bg-white/95 backdrop-blur">
+  <nav class="conteneur flex min-h-[84px] items-center justify-between gap-4">
+    <a href="#accueil" class="flex items-center gap-3 text-[26px] font-semibold" (click)="closeMenu()">
+      <span class="logo-rond" aria-hidden="true">H</span>
+      Hector
+    </a>
+
+    <div class="flex items-center gap-6 lg:gap-10">
+      <ul class="hidden items-center gap-8 text-[15px] font-medium lg:flex">
+        @for (link of navLinks(); track link.key) {
+          <li>
+            <a class="transition hover:text-[var(--roi)]" [href]="'#' + link.key">{{ link.label }}</a>
+          </li>
+        }
+      </ul>
+
+      <div class="flex items-center gap-1 text-sm font-semibold" role="group" aria-label="Langue / Language">
+        <button
+          type="button"
+          (click)="setLanguage('fr')"
+          class="rounded px-2 py-1 transition"
+          [class.lang-actif]="currentLang() === 'fr'"
+          [class.lang-inactif]="currentLang() !== 'fr'"
+          [attr.aria-pressed]="currentLang() === 'fr'"
         >
-      }
+          FR
+        </button>
+        <span class="text-[var(--trait)]" aria-hidden="true">|</span>
+        <button
+          type="button"
+          (click)="setLanguage('en')"
+          class="rounded px-2 py-1 transition"
+          [class.lang-actif]="currentLang() === 'en'"
+          [class.lang-inactif]="currentLang() !== 'en'"
+          [attr.aria-pressed]="currentLang() === 'en'"
+        >
+          EN
+        </button>
+      </div>
+
+      <a href="#contact" class="bouton hidden sm:inline-flex">{{ text().contactCta }}</a>
+
+      <button
+        type="button"
+        class="inline-flex h-11 w-11 items-center justify-center rounded border border-[var(--trait)] lg:hidden"
+        (click)="toggleMenu()"
+        [attr.aria-expanded]="menuOpen()"
+        aria-label="Menu"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
     </div>
   </nav>
+
+  @if (menuOpen()) {
+    <ul class="conteneur flex flex-col gap-1 pb-5 text-base font-medium lg:hidden">
+      @for (link of navLinks(); track link.key) {
+        <li>
+          <a class="block rounded px-2 py-3 hover:bg-[var(--gris)]" [href]="'#' + link.key" (click)="closeMenu()">{{
+            link.label
+          }}</a>
+        </li>
+      }
+      <li>
+        <a class="block rounded px-2 py-3 hover:bg-[var(--gris)]" href="#contact" (click)="closeMenu()">{{
+          text().contactCta
+        }}</a>
+      </li>
+    </ul>
+  }
 </header>
