@@ -304,6 +304,168 @@ export const projectsByLang: Record<Lang, FeaturedProject[]> = {
           'Mouvements de stock et soldes séparés, valorisation au coût moyen pondéré, historique des taux USD/CDF jamais écrasé pour garder le taux de chaque opération.',
       },
     },
+    {
+      title: 'Gestion congélateur',
+      subtitle: 'Projet personnel · Appli de vente de boissons (disponible)',
+      type: 'personal',
+      description:
+        'Appli Android hors ligne pour un vendeur de boissons au congélateur à Kinshasa : achats par paquet, ventes, stock, crédits clients et bénéfice.',
+      technologies: ['React Native', 'Expo', 'TypeScript', 'SQLite', 'Supabase', 'React', 'Vite'],
+      modules: [
+        'Vente rapide (bouteille ou paquet, comptant ou crédit)',
+        'Stock au coût moyen, pertes et inventaire',
+        'Achats par paquet avec frais répartis',
+        'Crédits clients, rappel WhatsApp ou SMS, relevé PDF',
+        'Dépenses et bilans du jour, de la semaine et du mois',
+        'Code PIN, empreinte ou visage',
+        'Synchronisation en ligne et site d\'administration multi-boutiques',
+      ],
+      role: 'Full-Stack (conception et développement : mobile, base en ligne, site d\'administration)',
+      metrics: 'Appli disponible, utilisable sans réseau.',
+      details: {
+        problem:
+          'Un vendeur de boissons au congélateur doit savoir ce qu\'il a acheté et vendu, ce qu\'on lui doit et ce qu\'il gagne, sans cahier ni connexion.',
+        solution:
+          'Appli hors ligne avec vente en quelques touches, stock et bénéfice calculés, crédits clients suivis, et synchronisation vers un site d\'administration qui suit plusieurs boutiques.',
+        architecture:
+          'Expo Router et TypeScript, base SQLite locale, calculs métier dans un module séparé et testé, Supabase pour la synchronisation, site d\'administration en React construit avec Vite.',
+        formLogic:
+          'Vente par bouteille ou par paquet, comptant ou à crédit ; achats en francs ou en dollars avec frais répartis ; dépenses par catégorie.',
+        apiStructure:
+          'Synchronisation dans les deux sens : le téléphone envoie ses changements et reçoit ceux du serveur, la modification la plus récente gagne, sans doublon si l\'envoi est interrompu.',
+        sqlOptimization:
+          'Règles d\'accès Supabase qui limitent chaque vendeur à sa boutique, vérifiées par des tests de base de données.',
+      },
+    },
+    {
+      title: 'Versements motos',
+      subtitle: 'Projet personnel · Suivi des taxis-motos (disponible)',
+      type: 'personal',
+      description:
+        'Appli Android hors ligne pour que le propriétaire de taxis-motos à Kinshasa suive les versements journaliers de ses chauffeurs.',
+      technologies: ['React Native', 'Expo', 'TypeScript', 'SQLite'],
+      modules: [
+        'Versements du jour par moto',
+        'Motos, chauffeurs et affectations',
+        'Contrats et historique des chauffeurs',
+        'Papiers des motos (plaque, assurance, vignette, autorisation de transport) avec rappels',
+        'Statistiques et courbe de la semaine',
+        'Montants en francs et en dollars',
+        'Reçus, partage et sauvegarde',
+      ],
+      role: 'Conception et développement (appli mobile)',
+      metrics: 'Appli disponible, utilisable sans réseau.',
+      details: {
+        problem:
+          'Le propriétaire de plusieurs taxis-motos doit savoir chaque jour quel chauffeur a versé, combien, et quels papiers vont expirer.',
+        solution:
+          'Écran du jour pour noter les versements, fiches motos et chauffeurs, rappels par notification avant l\'expiration des papiers, statistiques de la semaine.',
+        architecture:
+          'Expo Router et TypeScript, base SQLite locale, calculs (versements, jours travaillés, change, statistiques) dans un module séparé et testé.',
+        formLogic:
+          'Saisie des versements par jour, affectation d\'une moto à un chauffeur avec son tarif, papiers avec date d\'expiration.',
+        apiStructure:
+          'Pas de serveur : services locaux pour les reçus, le partage, les rappels et la sauvegarde.',
+        sqlOptimization:
+          'Base SQLite avec migrations ; montants en dollars comptés en cents pour éviter les erreurs d\'arrondi.',
+      },
+    },
+    {
+      title: 'Carnet de loyers',
+      subtitle: 'Projet personnel · Appli pour bailleurs (disponible)',
+      type: 'personal',
+      description:
+        'Appli mobile pour les bailleurs de Kinshasa : maisons, logements, locataires, contrats, loyers du mois, retards, reçus et rappels WhatsApp, sans réseau.',
+      technologies: ['React Native', 'Expo', 'TypeScript', 'SQLite'],
+      modules: [
+        'Tableau du mois (attendu, reçu, reste, retards)',
+        'Paiements notés à la main, partiels et avances',
+        'Retards avec échéance et tolérance',
+        'Reçus numérotés et rappels WhatsApp',
+        'Biens, logements, locataires et contrats',
+        'Export Excel (CSV) et sauvegarde',
+      ],
+      role: 'Conception et développement (appli mobile)',
+      metrics: 'Appli disponible, utilisable sans réseau.',
+      details: {
+        problem:
+          'Un bailleur qui a plusieurs maisons doit savoir d\'un coup d\'œil qui a payé, qui est en retard et combien de garanties il détient.',
+        solution:
+          'Tableau du mois avec courbes, paiements imputés d\'abord au mois impayé le plus ancien, reçus numérotés et rappels WhatsApp prêts à envoyer.',
+        architecture:
+          'Expo Router et TypeScript, base SQLite locale, calculs de loyers, retards, reçus et rappels dans des fonctions pures testées.',
+        formLogic:
+          'Paiement avec moyen (espèces, M-Pesa, Airtel Money, Orange Money, Afrimoney, banque), référence et note ; numéro congolais contrôlé dès la saisie ; contrats en dollars ou en francs.',
+        apiStructure:
+          'Pas de serveur : tout est enregistré sur le téléphone, avec export CSV et sauvegarde dans un fichier.',
+        sqlOptimization:
+          'Chaque enregistrement est complet ou annulé, jamais à moitié écrit ; identifiants prêts pour une future synchronisation.',
+      },
+    },
+    {
+      title: 'KubaNdako',
+      subtitle: 'Projet personnel · Location de maisons à Kinshasa (en développement)',
+      type: 'personal',
+      description:
+        'Appli qui réunit commissionnaires et locataires à Kinshasa : le locataire choisit une ville et voit les maisons sur une carte, repère vert pour libre et rouge pour prise, avec photos et vidéo. En cours de développement.',
+      technologies: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'react-native-maps'],
+      modules: [
+        'Carte des maisons libres et prises',
+        'Regroupement des repères au zoom et filtres',
+        'Fiche de maison avec photos et vidéo',
+        'Publication d\'annonces (photos et courte vidéo obligatoires)',
+        'Favoris',
+        'Connexion par code SMS',
+      ],
+      role: 'Full-Stack (conception et développement : mobile et base Supabase)',
+      metrics: 'Projet en développement.',
+      details: {
+        problem:
+          'Donner aux locataires de Kinshasa une vue claire des maisons à louer proposées par les commissionnaires, avec photos et vidéo.',
+        solution:
+          'Carte des communes avec repères colorés et bulles de regroupement, filtres, fiche détaillée, et publication d\'annonces avec photos et vidéo obligatoires.',
+        architecture:
+          'Expo Router et TypeScript, carte react-native-maps avec supercluster, Supabase (base, authentification, fonctions), règles métier dans un module séparé.',
+        formLogic:
+          'Création d\'annonce avec photos et vidéo obligatoires ; connexion par numéro de téléphone et code SMS.',
+        apiStructure:
+          'Supabase : migrations, règles d\'accès et fonctions serveur ; données de démonstration quand le serveur n\'est pas configuré.',
+        sqlOptimization:
+          'Schéma PostgreSQL géré par migrations Supabase ; regroupement des repères côté appli avec supercluster.',
+      },
+    },
+    {
+      title: 'KubaDevi',
+      subtitle: 'Projet personnel · Devis pour freelances (en conception)',
+      type: 'personal',
+      description:
+        'Application web de devis pour les freelances de RDC, en conception : on peut déjà créer un devis, le retrouver dans la liste et ouvrir sa fiche.',
+      technologies: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'shadcn/ui'],
+      modules: [
+        'Création de devis',
+        'Liste et fiche des devis',
+        'Numérotation à la suite (DEV-001, DEV-002…)',
+        'Tableau de bord',
+        'Partage par WhatsApp (prévu)',
+        'Acompte par Mobile Money (prévu)',
+      ],
+      role: 'Conception et développement (web)',
+      metrics: 'Projet en conception.',
+      details: {
+        problem:
+          'Aider les freelances de RDC à préparer et envoyer leurs devis rapidement.',
+        solution:
+          'Création du devis, numérotation automatique et suivi dans un tableau de bord ; partage par WhatsApp et acompte par Mobile Money prévus.',
+        architecture:
+          'Next.js (App Router), React et TypeScript, Tailwind CSS et composants shadcn/ui ; base Supabase prévue.',
+        formLogic:
+          'Formulaire de devis avec le client et les lignes de prestation.',
+        apiStructure:
+          'Pour l\'instant, les devis restent dans le navigateur ; le branchement à Supabase est à venir.',
+        sqlOptimization:
+          'Tables prévues : profils, clients, devis et lignes de devis.',
+      },
+    },
   ],
   en: [
     // Professional projects
@@ -606,6 +768,168 @@ export const projectsByLang: Record<Lang, FeaturedProject[]> = {
           'REST endpoints per module (catalog, sales, stock, purchasing, cash, credit, dashboard), JWT authentication, roles and permissions, audit log.',
         sqlOptimization:
           'Separate stock movements and balances, weighted average cost valuation, and a USD/CDF rate history that is never overwritten so each transaction keeps its rate.',
+      },
+    },
+    {
+      title: 'Gestion congélateur',
+      subtitle: 'Personal project · Drinks sales app (available)',
+      type: 'personal',
+      description:
+        'Offline Android app for a freezer drinks seller in Kinshasa: pack purchases, sales, stock, customer credit and profit.',
+      technologies: ['React Native', 'Expo', 'TypeScript', 'SQLite', 'Supabase', 'React', 'Vite'],
+      modules: [
+        'Quick sale (bottle or pack, cash or credit)',
+        'Stock at average cost, losses and inventory',
+        'Pack purchases with shared costs',
+        'Customer credit, WhatsApp or SMS reminder, PDF statement',
+        'Expenses and daily, weekly and monthly reports',
+        'PIN code, fingerprint or face',
+        'Online sync and multi-shop admin website',
+      ],
+      role: 'Full-Stack (design and development: mobile, online database, admin website)',
+      metrics: 'App available, works without a network.',
+      details: {
+        problem:
+          'A freezer drinks seller needs to know what was bought and sold, what customers owe and what the business earns, without a notebook or a connection.',
+        solution:
+          'Offline app with sales in a few taps, computed stock and profit, tracked customer credit, and sync to an admin website that follows several shops.',
+        architecture:
+          'Expo Router and TypeScript, local SQLite database, business logic in a separate tested module, Supabase for sync, React admin website built with Vite.',
+        formLogic:
+          'Sales by bottle or pack, cash or credit; purchases in francs or dollars with shared costs; expenses by category.',
+        apiStructure:
+          'Two-way sync: the phone sends its changes and receives the server\'s, the latest change wins, with no duplicates if a send is interrupted.',
+        sqlOptimization:
+          'Supabase access rules that limit each seller to their own shop, checked by database tests.',
+      },
+    },
+    {
+      title: 'Versements motos',
+      subtitle: 'Personal project · Motorbike taxi tracking (available)',
+      type: 'personal',
+      description:
+        'Offline Android app for motorbike taxi owners in Kinshasa to track their drivers\' daily payments.',
+      technologies: ['React Native', 'Expo', 'TypeScript', 'SQLite'],
+      modules: [
+        'Daily payments per motorbike',
+        'Motorbikes, drivers and assignments',
+        'Driver contracts and history',
+        'Motorbike papers (plate, insurance, road tax, transport permit) with reminders',
+        'Statistics and weekly chart',
+        'Amounts in francs and dollars',
+        'Receipts, sharing and backup',
+      ],
+      role: 'Design and development (mobile app)',
+      metrics: 'App available, works without a network.',
+      details: {
+        problem:
+          'An owner of several motorbike taxis needs to know every day which driver paid, how much, and which papers are about to expire.',
+        solution:
+          'A daily screen to record payments, motorbike and driver records, notification reminders before papers expire, and weekly statistics.',
+        architecture:
+          'Expo Router and TypeScript, local SQLite database, calculations (payments, working days, exchange, statistics) in a separate tested module.',
+        formLogic:
+          'Daily payment entry, assigning a motorbike to a driver with a rate, papers with an expiry date.',
+        apiStructure:
+          'No server: local services for receipts, sharing, reminders and backup.',
+        sqlOptimization:
+          'SQLite database with migrations; dollar amounts stored in cents to avoid rounding errors.',
+      },
+    },
+    {
+      title: 'Carnet de loyers',
+      subtitle: 'Personal project · App for landlords (available)',
+      type: 'personal',
+      description:
+        'Mobile app for landlords in Kinshasa: properties, units, tenants, leases, monthly rent, late payments, receipts and WhatsApp reminders, without a network.',
+      technologies: ['React Native', 'Expo', 'TypeScript', 'SQLite'],
+      modules: [
+        'Monthly overview (expected, received, remaining, late)',
+        'Manually recorded payments, partial and in advance',
+        'Late payments with due day and grace period',
+        'Numbered receipts and WhatsApp reminders',
+        'Properties, units, tenants and leases',
+        'Excel (CSV) export and backup',
+      ],
+      role: 'Design and development (mobile app)',
+      metrics: 'App available, works without a network.',
+      details: {
+        problem:
+          'A landlord with several houses needs to see at a glance who has paid, who is late and how much in deposits they hold.',
+        solution:
+          'Monthly overview with charts, payments applied first to the oldest unpaid month, numbered receipts and ready-to-send WhatsApp reminders.',
+        architecture:
+          'Expo Router and TypeScript, local SQLite database, rent, late payment, receipt and reminder logic in tested pure functions.',
+        formLogic:
+          'Payments with method (cash, M-Pesa, Airtel Money, Orange Money, Afrimoney, bank), reference and note; Congolese phone numbers checked on entry; leases in dollars or francs.',
+        apiStructure:
+          'No server: everything is stored on the phone, with CSV export and file backup.',
+        sqlOptimization:
+          'Each record is saved completely or not at all, never half-written; IDs ready for future sync.',
+      },
+    },
+    {
+      title: 'KubaNdako',
+      subtitle: 'Personal project · House rentals in Kinshasa (in development)',
+      type: 'personal',
+      description:
+        'App connecting house agents and tenants in Kinshasa: tenants pick a city and see houses on a map, green for available and red for taken, with photos and video. Currently in development.',
+      technologies: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'react-native-maps'],
+      modules: [
+        'Map of available and taken houses',
+        'Marker clustering on zoom and filters',
+        'House page with photos and video',
+        'Publishing listings (photos and a short video required)',
+        'Favorites',
+        'Sign-in with an SMS code',
+      ],
+      role: 'Full-Stack (design and development: mobile and Supabase backend)',
+      metrics: 'Project in development.',
+      details: {
+        problem:
+          'Give tenants in Kinshasa a clear view of the houses for rent offered by house agents, with photos and video.',
+        solution:
+          'Map of districts with colored markers and clustering, filters, a detailed house page, and listings that require photos and video.',
+        architecture:
+          'Expo Router and TypeScript, react-native-maps with supercluster, Supabase (database, authentication, functions), business rules in a separate module.',
+        formLogic:
+          'Listing creation with required photos and video; sign-in with a phone number and SMS code.',
+        apiStructure:
+          'Supabase: migrations, access rules and server functions; demo data when no server is configured.',
+        sqlOptimization:
+          'PostgreSQL schema managed with Supabase migrations; marker clustering in the app with supercluster.',
+      },
+    },
+    {
+      title: 'KubaDevi',
+      subtitle: 'Personal project · Quotes for freelancers (in design)',
+      type: 'personal',
+      description:
+        'Web app for freelancers in the DRC to prepare quotes, in design: you can already create a quote, find it in the list and open it.',
+      technologies: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'shadcn/ui'],
+      modules: [
+        'Quote creation',
+        'Quote list and detail page',
+        'Sequential numbering (DEV-001, DEV-002…)',
+        'Dashboard',
+        'WhatsApp sharing (planned)',
+        'Mobile Money deposit (planned)',
+      ],
+      role: 'Design and development (web)',
+      metrics: 'Project in design.',
+      details: {
+        problem:
+          'Help freelancers in the DRC prepare and send their quotes quickly.',
+        solution:
+          'Quote creation, automatic numbering and tracking in a dashboard; WhatsApp sharing and Mobile Money deposits planned.',
+        architecture:
+          'Next.js (App Router), React and TypeScript, Tailwind CSS and shadcn/ui components; Supabase database planned.',
+        formLogic:
+          'Quote form with the client and service lines.',
+        apiStructure:
+          'For now, quotes stay in the browser; the Supabase connection is still to come.',
+        sqlOptimization:
+          'Planned tables: profiles, clients, quotes and quote lines.',
       },
     },
   ],
