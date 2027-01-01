@@ -271,6 +271,39 @@ export const projectsByLang: Record<Lang, FeaturedProject[]> = {
           'Schéma PostgreSQL multi-écoles avec isolation des données par établissement et montants en CDF et en USD.',
       },
     },
+    {
+      title: 'KubaGest',
+      subtitle: 'Projet personnel · Gestion commerciale pour boutiques et alimentations (en développement)',
+      type: 'personal',
+      description:
+        'Logiciel de gestion pour les boutiques et alimentations de Kinshasa : le propriétaire suit les ventes, le stock, la caisse et les crédits clients, même à distance. En cours de développement.',
+      technologies: ['NestJS', 'TypeORM', 'PostgreSQL', 'Angular', 'PrimeNG', 'Flutter'],
+      modules: [
+        'Catalogue produits, codes-barres et prix',
+        'Ventes et point de vente mobile',
+        'Stock au coût moyen pondéré',
+        'Achats, fournisseurs et réceptions',
+        'Caisse en CDF et USD, taux de change',
+        'Crédits clients et rappels par SMS',
+        'Tableau de bord, utilisateurs, rôles et journal d\'audit',
+      ],
+      role: 'Full-Stack (conception et développement : API, web, mobile)',
+      metrics: 'Projet en développement.',
+      details: {
+        problem:
+          'Les propriétaires de boutiques et d\'alimentations à Kinshasa ont besoin de contrôler les ventes, le stock, les encaissements et les écarts de caisse, même quand ils ne sont pas sur place.',
+        solution:
+          'Une API unique partagée par une application web et une application mobile Flutter, qui couvrent le catalogue, les ventes, le stock, les achats, la caisse, les crédits clients et le tableau de bord.',
+        architecture:
+          'API REST NestJS versionnée avec TypeORM et PostgreSQL, interface web Angular avec PrimeNG, application mobile Flutter, isolation des données par commerce (multi-tenant).',
+        formLogic:
+          'Ventes et leurs paiements, sessions de caisse par devise, réceptions de marchandises liées aux achats, crédits clients avec échéances et rappels.',
+        apiStructure:
+          'Endpoints REST par module (catalogue, ventes, stock, achats, caisse, crédits, tableau de bord), authentification JWT, rôles et permissions, journal d\'audit.',
+        sqlOptimization:
+          'Mouvements de stock et soldes séparés, valorisation au coût moyen pondéré, historique des taux USD/CDF jamais écrasé pour garder le taux de chaque opération.',
+      },
+    },
   ],
   en: [
     // Professional projects
@@ -540,6 +573,39 @@ export const projectsByLang: Record<Lang, FeaturedProject[]> = {
           'REST API with per-school data isolation, roles and permissions, and an audit log of operations.',
         sqlOptimization:
           'Multi-school PostgreSQL schema with per-school data isolation and amounts in CDF and USD.',
+      },
+    },
+    {
+      title: 'KubaGest',
+      subtitle: 'Personal project · Retail management for shops and grocery stores (in development)',
+      type: 'personal',
+      description:
+        'Management software for shops and grocery stores in Kinshasa: owners track sales, stock, the cash desk and customer credit, even remotely. Currently in development.',
+      technologies: ['NestJS', 'TypeORM', 'PostgreSQL', 'Angular', 'PrimeNG', 'Flutter'],
+      modules: [
+        'Product catalog, barcodes and prices',
+        'Sales and mobile point of sale',
+        'Stock at weighted average cost',
+        'Purchasing, suppliers and goods receipts',
+        'Cash desk in CDF and USD, exchange rates',
+        'Customer credit and SMS reminders',
+        'Dashboard, users, roles and audit log',
+      ],
+      role: 'Full-Stack (design and development: API, web, mobile)',
+      metrics: 'Project in development.',
+      details: {
+        problem:
+          'Shop and grocery store owners in Kinshasa need to keep control of sales, stock, payments and cash discrepancies, even when they are not on site.',
+        solution:
+          'A single API shared by a web app and a Flutter mobile app, covering the catalog, sales, stock, purchasing, the cash desk, customer credit and the dashboard.',
+        architecture:
+          'Versioned NestJS REST API with TypeORM and PostgreSQL, Angular web app with PrimeNG, Flutter mobile app, per-business data isolation (multi-tenant).',
+        formLogic:
+          'Sales and their payments, cash sessions per currency, goods receipts linked to purchases, customer credit with due dates and reminders.',
+        apiStructure:
+          'REST endpoints per module (catalog, sales, stock, purchasing, cash, credit, dashboard), JWT authentication, roles and permissions, audit log.',
+        sqlOptimization:
+          'Separate stock movements and balances, weighted average cost valuation, and a USD/CDF rate history that is never overwritten so each transaction keeps its rate.',
       },
     },
   ],
