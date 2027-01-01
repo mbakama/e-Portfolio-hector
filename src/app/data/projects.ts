@@ -206,6 +206,71 @@ export const projectsByLang: Record<Lang, FeaturedProject[]> = {
           'Index sur les critères d\'éligibilité, requêtes optimisées pour le décompte des votes, vues pour les statistiques par unité locale.',
       },
     },
+    {
+      title: 'Amani',
+      subtitle: 'Projet personnel · Plateforme de partage artistique (RDC)',
+      type: 'personal',
+      description:
+        'Plateforme web installable (PWA) où les musiciens, slameurs et poètes bahá\'ís de RDC publient leurs œuvres (audio, vidéo, liens YouTube/Spotify, textes) et annoncent leurs événements.',
+      technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'NestJS', 'PostgreSQL'],
+      modules: [
+        'Publication d\'œuvres (audio, vidéo, YouTube/Spotify, textes)',
+        'Lecteur audio intégré et compteur d\'écoutes',
+        'Profils d\'artistes',
+        'Événements avec filtres et export agenda',
+        'Validation, modération et mise en avant par l\'admin',
+        'Connexion par numéro +243 ou Google',
+      ],
+      role: 'Full-Stack (conception et développement)',
+      metrics: 'Écoute libre pour les visiteurs, publication des artistes après validation.',
+      details: {
+        problem:
+          'Offrir aux musiciens, slameurs et poètes bahá\'ís de RDC un espace commun pour publier leurs œuvres et annoncer leurs événements.',
+        solution:
+          'PWA installable avec trois profils : les visiteurs écoutent librement, les artistes publient après validation, l\'admin valide, modère, met en avant et suit le journal d\'activité.',
+        architecture:
+          'Frontend Next.js, React et TypeScript avec Tailwind CSS, API NestJS, PostgreSQL pour la persistance.',
+        formLogic:
+          'Formulaires de publication d\'œuvres (audio, vidéo, liens YouTube/Spotify, textes) et d\'événements, soumis à la validation d\'un admin ; connexion par numéro +243 ou Google.',
+        apiStructure:
+          'API NestJS pour les œuvres, les profils d\'artistes, les événements (filtres, export agenda), la modération et le journal d\'activité.',
+        sqlOptimization:
+          'Base PostgreSQL pour les œuvres, les artistes, les événements, le compteur d\'écoutes et le journal d\'activité.',
+      },
+    },
+    {
+      title: 'KubaGest School',
+      subtitle: 'Projet personnel · Gestion scolaire multi-écoles (en développement)',
+      type: 'personal',
+      description:
+        'Plateforme de gestion scolaire pour les écoles de Kinshasa et les promoteurs qui gèrent plusieurs établissements, en cours de développement.',
+      technologies: ['Laravel 13', 'PHP 8.3', 'PostgreSQL', 'Angular 17', 'PrimeNG', 'Flutter'],
+      modules: [
+        'Inscriptions et présences',
+        'Discipline',
+        'Cotes, bulletins et délibérations',
+        'Frais scolaires par niveau et tranches',
+        'Encaissement et caisse en CDF/USD, reçus, dépenses',
+        'Tableau de bord multi-écoles',
+        'Rôles, permissions et journal d\'audit',
+      ],
+      role: 'Full-Stack (conception et développement : API REST, web, mobile)',
+      metrics: 'Projet en développement.',
+      details: {
+        problem:
+          'Les écoles de Kinshasa et les promoteurs qui gèrent plusieurs établissements ont besoin de suivre la scolarité, les frais et la caisse de chaque école dans un seul outil.',
+        solution:
+          'Une plateforme qui couvre la vie scolaire (inscriptions, présences, discipline, cotes, bulletins, délibérations) et les finances (frais par niveau et tranches, caisse CDF/USD, reçus, dépenses), avec un tableau de bord multi-écoles.',
+        architecture:
+          'API REST Laravel 13 (PHP 8.3), PostgreSQL, interface web Angular 17 avec PrimeNG, application mobile Flutter.',
+        formLogic:
+          'Formulaires d\'inscription, de saisie des cotes et d\'encaissement des frais par tranche, selon les rôles et permissions de chaque utilisateur.',
+        apiStructure:
+          'API REST avec isolation des données par école, rôles et permissions, journal d\'audit des opérations.',
+        sqlOptimization:
+          'Schéma PostgreSQL multi-écoles avec isolation des données par établissement et montants en CDF et en USD.',
+      },
+    },
   ],
   en: [
     // Professional projects
@@ -410,6 +475,71 @@ export const projectsByLang: Record<Lang, FeaturedProject[]> = {
           'REST API with endpoints for census, ballot submission, and results, role-based ACL (admin, scrutineer, member).',
         sqlOptimization:
           'Indexes on eligibility criteria, optimized queries for vote counting, views for statistics by local unit.',
+      },
+    },
+    {
+      title: 'Amani',
+      subtitle: 'Personal project · Artistic sharing platform (DRC)',
+      type: 'personal',
+      description:
+        'Installable web platform (PWA) where Bahá\'í musicians, slam artists and poets in the DRC publish their works (audio, video, YouTube/Spotify links, texts) and announce their events.',
+      technologies: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'NestJS', 'PostgreSQL'],
+      modules: [
+        'Publishing works (audio, video, YouTube/Spotify, texts)',
+        'Built-in audio player and play counter',
+        'Artist profiles',
+        'Events with filters and calendar export',
+        'Admin validation, moderation and featuring',
+        'Sign-in with a +243 number or Google',
+      ],
+      role: 'Full-Stack (design and development)',
+      metrics: 'Free listening for visitors, artists publish after validation.',
+      details: {
+        problem:
+          'Give Bahá\'í musicians, slam artists and poets in the DRC a shared space to publish their works and announce their events.',
+        solution:
+          'Installable PWA with three profiles: visitors listen freely, artists publish after validation, and the admin validates, moderates, features content and follows the activity log.',
+        architecture:
+          'Next.js, React and TypeScript frontend with Tailwind CSS, NestJS API, PostgreSQL for persistence.',
+        formLogic:
+          'Forms to publish works (audio, video, YouTube/Spotify links, texts) and events, subject to admin validation; sign-in with a +243 number or Google.',
+        apiStructure:
+          'NestJS API for works, artist profiles, events (filters, calendar export), moderation and the activity log.',
+        sqlOptimization:
+          'PostgreSQL database for works, artists, events, the play counter and the activity log.',
+      },
+    },
+    {
+      title: 'KubaGest School',
+      subtitle: 'Personal project · Multi-school management (in development)',
+      type: 'personal',
+      description:
+        'School management platform for schools in Kinshasa and for promoters who run several schools, currently in development.',
+      technologies: ['Laravel 13', 'PHP 8.3', 'PostgreSQL', 'Angular 17', 'PrimeNG', 'Flutter'],
+      modules: [
+        'Enrollment and attendance',
+        'Discipline',
+        'Grades, report cards and deliberations',
+        'School fees by level and installments',
+        'Payments and cash desk in CDF/USD, receipts, expenses',
+        'Multi-school dashboard',
+        'Roles, permissions and audit log',
+      ],
+      role: 'Full-Stack (design and development: REST API, web, mobile)',
+      metrics: 'Project in development.',
+      details: {
+        problem:
+          'Schools in Kinshasa and promoters who run several schools need to track each school\'s students, fees and cash desk in a single tool.',
+        solution:
+          'A platform covering school life (enrollment, attendance, discipline, grades, report cards, deliberations) and finances (fees by level and installments, CDF/USD cash desk, receipts, expenses), with a multi-school dashboard.',
+        architecture:
+          'Laravel 13 REST API (PHP 8.3), PostgreSQL, Angular 17 web app with PrimeNG, Flutter mobile app.',
+        formLogic:
+          'Forms for enrollment, grade entry and fee collection by installment, following each user\'s roles and permissions.',
+        apiStructure:
+          'REST API with per-school data isolation, roles and permissions, and an audit log of operations.',
+        sqlOptimization:
+          'Multi-school PostgreSQL schema with per-school data isolation and amounts in CDF and USD.',
       },
     },
   ],
