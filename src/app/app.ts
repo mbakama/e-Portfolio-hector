@@ -13,10 +13,11 @@ import { Experience } from './components/experience/experience';
 import { OpenSource } from './components/open-source/open-source';
 import { Contact } from './components/contact/contact';
 import { Services } from './components/services/services';
+import { Apps } from './components/apps/apps';
 
 @Component({
   selector: 'app-root',
-  imports: [Header, Hero, Skills, Projects, Experience, Services, OpenSource, Contact],
+  imports: [Header, Hero, Skills, Projects, Apps, Experience, Services, OpenSource, Contact],
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
@@ -26,7 +27,7 @@ export class App {
   protected readonly year = new Date().getFullYear();
 
   constructor() {
-    const savedLang = localStorage.getItem(this.languageStorageKey);
+    const savedLang = this.readSavedLang();
     if (savedLang === 'fr' || savedLang === 'en') {
       this.currentLang = savedLang;
     }
@@ -36,7 +37,19 @@ export class App {
   protected setLanguage(lang: Lang): void {
     this.currentLang = lang;
     document.documentElement.lang = lang;
-    localStorage.setItem(this.languageStorageKey, lang);
+    try {
+      localStorage.setItem(this.languageStorageKey, lang);
+    } catch {
+      // Stockage indisponible (navigation privée) : la langue n'est pas retenue.
+    }
+  }
+
+  private readSavedLang(): string | null {
+    try {
+      return localStorage.getItem(this.languageStorageKey);
+    } catch {
+      return null;
+    }
   }
 
   protected get text() {
@@ -53,6 +66,10 @@ export class App {
 
   protected get projects() {
     return projectsByLang[this.currentLang];
+  }
+
+  protected get professionalProjects() {
+    return this.projects.filter((p) => p.type === 'professional');
   }
 
   protected get experiences() {

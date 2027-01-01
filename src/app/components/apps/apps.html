@@ -1,0 +1,176 @@
+<section id="applications" class="apple section bg-[#f5f5f7]">
+  <div class="conteneur">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <div>
+        <h2 class="text-[34px] font-bold leading-tight tracking-[-0.025em] text-[#1d1d1f] sm:text-[44px]">
+          {{ text().appsTitle }}
+        </h2>
+        <p class="mt-2 max-w-[560px] text-[17px] leading-relaxed text-[#6e6e73]">{{ text().appsSubtitle }}</p>
+      </div>
+      <div class="segments" role="group" [attr.aria-label]="text().appsFilterLabel">
+        <button type="button" [class.actif]="filter() === 'all'" [attr.aria-pressed]="filter() === 'all'" (click)="setFilter('all')">
+          {{ text().appsFilterAll }}
+        </button>
+        <button type="button" [class.actif]="filter() === 'mobile'" [attr.aria-pressed]="filter() === 'mobile'" (click)="setFilter('mobile')">
+          {{ text().appsFilterMobile }}
+        </button>
+        <button type="button" [class.actif]="filter() === 'web'" [attr.aria-pressed]="filter() === 'web'" (click)="setFilter('web')">
+          {{ text().appsFilterWeb }}
+        </button>
+      </div>
+    </div>
+
+    @if (filter() !== 'web' && featured().length) {
+      <p class="mt-12 text-[13px] font-semibold uppercase tracking-[0.04em] text-[#6e6e73]">{{ text().appsFeatured }}</p>
+      <div class="mt-3 grid gap-6 md:grid-cols-3">
+        @for (app of featured(); track app.project.title) {
+          <button
+            type="button"
+            class="une group"
+            [style.background]="'linear-gradient(165deg, ' + app.look.color + ' 0%, ' + app.look.colorDeep + ' 100%)'"
+            (click)="open(app.project.title)"
+          >
+            <span class="block px-7 pt-7 text-left">
+              <span class="block text-[12px] font-semibold uppercase tracking-[0.06em] text-white/70">{{
+                statusLabel(app.look.status)
+              }}</span>
+              <span class="mt-1 block text-[28px] font-bold leading-tight tracking-[-0.02em] text-white">{{ app.project.title }}</span>
+              <span class="mt-1 block text-[15px] leading-snug text-white/80">{{ app.category }}</span>
+            </span>
+            <span class="une-telephone">
+              <app-phone
+                [screenshot]="app.look.screenshots[0]"
+                [name]="app.project.title"
+                [tagline]="app.category"
+                [alt]="app.project.title"
+                [glyph]="app.look.glyph"
+                [color]="app.look.color"
+                [colorDeep]="app.look.colorDeep"
+              />
+            </span>
+          </button>
+        }
+      </div>
+    }
+
+    <p class="mt-14 text-[13px] font-semibold uppercase tracking-[0.04em] text-[#6e6e73]">{{ text().appsAll }}</p>
+    <ul class="mt-3 grid gap-x-8 rounded-[22px] bg-white px-5 sm:px-7 md:grid-cols-2 lg:grid-cols-3">
+      @for (app of filtered(); track app.project.title) {
+        <li class="liste-app">
+          <app-app-icon [glyph]="app.look.glyph" [color]="app.look.color" [colorDeep]="app.look.colorDeep" [size]="64" />
+          <div class="min-w-0 flex-1">
+            <p class="truncate text-[17px] font-semibold text-[#1d1d1f]">{{ app.project.title }}</p>
+            <p class="truncate text-[13px] text-[#6e6e73]">{{ app.category }}</p>
+            <p class="text-[12px] text-[#86868b]">{{ statusLabel(app.look.status) }}</p>
+          </div>
+          <button type="button" class="pilule" (click)="open(app.project.title)" [attr.aria-label]="text().appsView + ' ' + app.project.title">
+            {{ text().appsView }}
+          </button>
+        </li>
+      }
+    </ul>
+  </div>
+</section>
+
+@if (openApp(); as app) {
+  <div class="apple fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-black/40 p-3 backdrop-blur-sm sm:p-8" (click)="close()">
+    <div
+      class="relative my-4 w-full max-w-[980px] rounded-[28px] bg-white shadow-[0_30px_80px_rgba(0,0,0,0.25)]"
+      role="dialog"
+      aria-modal="true"
+      [attr.aria-label]="app.project.title"
+      (click)="$event.stopPropagation()"
+    >
+      <button type="button" class="fermer" (click)="close()" [attr.aria-label]="text().closeCase">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+
+      <div class="flex flex-wrap items-center gap-6 px-6 pt-8 sm:px-10 sm:pt-10">
+        <app-app-icon [glyph]="app.look.glyph" [color]="app.look.color" [colorDeep]="app.look.colorDeep" [size]="118" />
+        <div class="min-w-0 flex-1 pr-10">
+          <h3 class="text-[28px] font-bold leading-tight tracking-[-0.02em] text-[#1d1d1f] sm:text-[34px]">{{ app.project.title }}</h3>
+          <p class="mt-1 text-[17px] text-[#6e6e73]">{{ app.category }}</p>
+          <div class="mt-4 flex flex-wrap gap-3">
+            @if (app.project.demoUrl) {
+              <a [href]="app.project.demoUrl" target="_blank" rel="noopener noreferrer" class="pilule pilule-pleine">{{ text().liveDemo }}</a>
+            }
+            @if (app.project.githubUrl) {
+              <a [href]="app.project.githubUrl" target="_blank" rel="noopener noreferrer" class="pilule">{{ text().github }}</a>
+            }
+            @if (!app.project.demoUrl && !app.project.githubUrl) {
+              <span class="pilule pilule-statut">{{ statusLabel(app.look.status) }}</span>
+            }
+          </div>
+        </div>
+      </div>
+
+      <dl class="meta mx-6 mt-8 sm:mx-10">
+        <div>
+          <dt>{{ text().appsLabelStatus }}</dt>
+          <dd>{{ statusLabel(app.look.status) }}</dd>
+        </div>
+        <div>
+          <dt>{{ text().appsLabelPlatform }}</dt>
+          <dd>{{ app.platform }}</dd>
+        </div>
+        <div>
+          <dt>{{ text().appsLabelStack }}</dt>
+          <dd>{{ app.project.technologies[0] }}</dd>
+        </div>
+        <div>
+          <dt>{{ text().appsLabelDeveloper }}</dt>
+          <dd>Hector M.</dd>
+        </div>
+      </dl>
+
+      <h4 class="px-6 pt-8 text-[22px] font-bold tracking-[-0.01em] text-[#1d1d1f] sm:px-10">{{ text().appsPreview }}</h4>
+      <div class="captures px-6 pb-2 pt-4 sm:px-10">
+        @if (app.look.screenshots.length) {
+          @for (shot of app.look.screenshots; track shot; let i = $index) {
+            <app-phone
+              [screenshot]="shot"
+              [name]="app.project.title"
+              [alt]="app.project.title + ' ' + (i + 1)"
+              [glyph]="app.look.glyph"
+              [color]="app.look.color"
+              [colorDeep]="app.look.colorDeep"
+            />
+          }
+        } @else {
+          <app-phone
+            [name]="app.project.title"
+            [tagline]="app.category"
+            [alt]="app.project.title"
+            [glyph]="app.look.glyph"
+            [color]="app.look.color"
+            [colorDeep]="app.look.colorDeep"
+          />
+        }
+      </div>
+
+      <div class="grid gap-10 px-6 pb-10 pt-8 sm:px-10 md:grid-cols-[3fr_2fr]">
+        <div>
+          <p class="text-[17px] leading-relaxed text-[#1d1d1f]">{{ app.project.description }}</p>
+          <p class="mt-4 text-[15px] leading-relaxed text-[#6e6e73]">{{ app.project.details.solution }}</p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            @for (tech of app.project.technologies; track tech) {
+              <span class="rounded-full bg-[#f5f5f7] px-3 py-1 text-[13px] font-medium text-[#1d1d1f]">{{ tech }}</span>
+            }
+          </div>
+        </div>
+        @if (app.project.modules.length) {
+          <div>
+            <h4 class="text-[17px] font-semibold text-[#1d1d1f]">{{ text().appsFeatures }}</h4>
+            <ul class="mt-3 divide-y divide-[#e5e5ea] text-[15px] text-[#1d1d1f]">
+              @for (module of app.project.modules; track module) {
+                <li class="py-2.5">{{ module }}</li>
+              }
+            </ul>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+}

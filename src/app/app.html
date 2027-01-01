@@ -5,7 +5,9 @@
 
   <app-skills [text]="text" [techGroups]="techGroups" />
 
-  <app-projects [text]="text" [projects]="projects" />
+  <app-projects [text]="text" [projects]="professionalProjects" />
+
+  <app-apps [text]="text" [projects]="projects" [lang]="currentLang" />
 
   <section class="bg-[var(--nuit)] px-4 py-24 text-center text-white">
     <h2 class="titre mx-auto max-w-[720px]">{{ text.ctaTitle }}<br />{{ text.ctaTitle2 }}</h2>
