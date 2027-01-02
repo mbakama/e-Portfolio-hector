@@ -4,5 +4,5 @@ export const profile = {
   email: 'hectormbakama92@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/hector-mbakama-bb1696276',
   githubUrl: 'https://github.com/mbakama',
-  resumeUrl: '', // ex. '/cv-hector.pdf' (fichier à placer dans public/)
+  resumeUrl: 'cv-hector-mbakama.pdf', // fichier placé dans public/
 };

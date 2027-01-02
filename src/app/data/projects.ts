@@ -9,7 +9,7 @@ export const projectsByLang: Record<Lang, FeaturedProject[]> = {
       type: 'professional',
       description:
         'Plateforme ERP fiscale complète pour la gestion des recettes, déclarations, contrôles et recouvrement des impôts régionaux.',
-      technologies: ['Angular', 'Laravel', 'PostgreSQL', 'Redis', 'Docker'],
+      technologies: ['Angular', 'Laravel', 'SQL Server', 'Redis', 'Docker'],
       modules: [
         'Analyse de déclarations',
         'Contrôle fiscal (Full-Stack)',
@@ -33,13 +33,13 @@ export const projectsByLang: Record<Lang, FeaturedProject[]> = {
         solution:
           'ERP centralisé avec modules métier interconnectés, workflows automatisés et traçabilité complète des opérations fiscales.',
         architecture:
-          'Frontend Angular modulaire, API Laravel RESTful, workers Redis pour les traitements asynchrones, PostgreSQL pour la persistance.',
+          'Frontend Angular modulaire, API Laravel RESTful, workers Redis pour les traitements asynchrones, SQL Server pour la persistance.',
         formLogic:
           'Formulaires dynamiques adaptés au type de déclaration, validation croisée entre modules, règles fiscales paramétrables.',
         apiStructure:
           'API REST avec authentification JWT, ACL par rôle et contexte fiscal, endpoints versionnés et documentation OpenAPI.',
         sqlOptimization:
-          'Indexation sur les colonnes de recherche fréquentes, requêtes paginées, vues matérialisées pour les rapports de synthèse.',
+          'Indexation sur les colonnes de recherche fréquentes, requêtes paginées, vues indexées pour les rapports de synthèse.',
       },
     },
     {
@@ -48,7 +48,7 @@ export const projectsByLang: Record<Lang, FeaturedProject[]> = {
       type: 'professional',
       description:
         'Plateforme ERP fiscale pour la gestion des télédéclarations, taxation d\'office et administration des agents fiscaux.',
-      technologies: ['Angular', 'Laravel', 'MySQL', 'Redis'],
+      technologies: ['Angular', 'Laravel', 'SQL Server', 'Redis'],
       modules: [
         'Comptes télédéclaration',
         'Authentification ERP & télédéclaration',
@@ -81,7 +81,7 @@ export const projectsByLang: Record<Lang, FeaturedProject[]> = {
       type: 'professional',
       description:
         'Système ERP national pour la gestion des exonérations, contrôles fiscaux, mises en demeure et taxation d\'office.',
-      technologies: ['Angular', 'Laravel', 'PostgreSQL', 'Elasticsearch'],
+      technologies: ['Angular', 'Laravel', 'SQL Server', 'Elasticsearch'],
       modules: [
         'Exonérations fiscales',
         'Analyse de déclarations',
@@ -475,7 +475,7 @@ export const projectsByLang: Record<Lang, FeaturedProject[]> = {
       type: 'professional',
       description:
         'Comprehensive fiscal ERP platform for revenue management, tax declarations, audits, and regional tax collection.',
-      technologies: ['Angular', 'Laravel', 'PostgreSQL', 'Redis', 'Docker'],
+      technologies: ['Angular', 'Laravel', 'SQL Server', 'Redis', 'Docker'],
       modules: [
         'Tax declaration analysis',
         'Fiscal audit (Full-Stack)',
@@ -499,13 +499,13 @@ export const projectsByLang: Record<Lang, FeaturedProject[]> = {
         solution:
           'Centralized ERP with interconnected business modules, automated workflows, and full traceability of fiscal operations.',
         architecture:
-          'Modular Angular frontend, RESTful Laravel API, Redis workers for async processing, PostgreSQL for persistence.',
+          'Modular Angular frontend, RESTful Laravel API, Redis workers for async processing, SQL Server for persistence.',
         formLogic:
           'Dynamic forms adapted to declaration type, cross-module validation, configurable tax rules.',
         apiStructure:
           'REST API with JWT authentication, role and fiscal context ACL, versioned endpoints, and OpenAPI documentation.',
         sqlOptimization:
-          'Indexing on frequently searched columns, paginated queries, materialized views for summary reports.',
+          'Indexing on frequently searched columns, paginated queries, indexed views for summary reports.',
       },
     },
     {
@@ -514,7 +514,7 @@ export const projectsByLang: Record<Lang, FeaturedProject[]> = {
       type: 'professional',
       description:
         'Fiscal ERP platform for e-filing management, default taxation, and tax agent administration.',
-      technologies: ['Angular', 'Laravel', 'MySQL', 'Redis'],
+      technologies: ['Angular', 'Laravel', 'SQL Server', 'Redis'],
       modules: [
         'E-filing accounts',
         'ERP & e-filing authentication',
@@ -547,7 +547,7 @@ export const projectsByLang: Record<Lang, FeaturedProject[]> = {
       type: 'professional',
       description:
         'National ERP system for managing tax exemptions, fiscal audits, payment notices, and default taxation.',
-      technologies: ['Angular', 'Laravel', 'PostgreSQL', 'Elasticsearch'],
+      technologies: ['Angular', 'Laravel', 'SQL Server', 'Elasticsearch'],
       modules: [
         'Tax exemptions',
         'Tax declaration analysis',
