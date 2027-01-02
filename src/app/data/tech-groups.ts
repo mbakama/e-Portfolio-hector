@@ -15,7 +15,7 @@ export const techGroupsByLang: Record<Lang, TechGroup[]> = {
     {
       category: 'Base de données',
       summary: 'Conception SQL avancée pour de gros volumes et des règles métier complexes.',
-      items: ['PostgreSQL', 'MySQL', 'SQL Tuning', 'Indexing', 'Query Plans'],
+      items: ['SQL Server', 'PostgreSQL', 'MySQL', 'SQL Tuning', 'Indexing', 'Query Plans'],
     },
     {
       category: 'DevOps',
@@ -42,7 +42,7 @@ export const techGroupsByLang: Record<Lang, TechGroup[]> = {
     {
       category: 'Database',
       summary: 'Advanced SQL design for high-volume data and complex business rules.',
-      items: ['PostgreSQL', 'MySQL', 'SQL Tuning', 'Indexing', 'Query Plans'],
+      items: ['SQL Server', 'PostgreSQL', 'MySQL', 'SQL Tuning', 'Indexing', 'Query Plans'],
     },
     {
       category: 'DevOps',

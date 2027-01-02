@@ -4,8 +4,18 @@ export const experiencesByLang: Record<Lang, ExperienceItem[]> = {
   fr: [
     {
       company: 'Hologram Identification Service',
-      role: 'Développeur Frontend',
-      period: 'Juillet 2023 - Présent',
+      role: 'Développeur Full-Stack',
+      period: 'Décembre 2025 - Présent',
+      highlights: [
+        'Conception d\'APIs REST avec Laravel et FastAPI et de leurs interfaces Angular : contrôle fiscal, analyse de déclarations, gestion d\'exonérations.',
+        'Maintenance du code existant et optimisation des requêtes SQL Server (indexation, partitionnement).',
+        'Déploiement continu avec GitLab CI/CD et participation aux revues de code.',
+      ],
+    },
+    {
+      company: 'Hologram Identification Service',
+      role: 'Développeur Frontend Angular',
+      period: 'Juillet 2023 - Décembre 2025',
       highlights: [
         'Développement de modules Angular sur les plateformes ERP fiscales e-Recettes DRGK, e-Recettes DRGPI et ERP DGI.',
         'Implémentation de modules transverses : taxation d\'office, fiches de prise en charge, gestion utilisateurs & privilèges, authentification multi-tenant.',
@@ -15,20 +25,28 @@ export const experiencesByLang: Record<Lang, ExperienceItem[]> = {
     },
     {
       company: 'Hologram Identification Service',
-      role: 'Stagiaire Développeur Full-Stack',
+      role: 'Stagiaire Développeur Backend Laravel',
       period: 'Avril 2023 - Juillet 2023',
       highlights: [
-        'Conception et développement Full-Stack du module de contrôle fiscal (Angular + Laravel) pour la DRGK et la DGI.',
-        'Prise en main de l\'architecture Angular modulaire sur des projets ERP à fort volume.',
-        'Développement d\'APIs Laravel RESTful pour les workflows de contrôle et de validation fiscale.',
+        'Développement d\'APIs REST Laravel pour le contrôle fiscal.',
       ],
     },
   ],
   en: [
     {
       company: 'Hologram Identification Service',
-      role: 'Frontend Developer',
-      period: 'July 2023 - Present',
+      role: 'Full-Stack Developer',
+      period: 'December 2025 - Present',
+      highlights: [
+        'Design REST APIs with Laravel and FastAPI, along with their Angular interfaces: fiscal audit, tax declaration analysis, exemption management.',
+        'Maintain existing code and optimize SQL Server queries (indexing, partitioning).',
+        'Continuous deployment with GitLab CI/CD and participation in code reviews.',
+      ],
+    },
+    {
+      company: 'Hologram Identification Service',
+      role: 'Angular Frontend Developer',
+      period: 'July 2023 - December 2025',
       highlights: [
         'Developed Angular modules across fiscal ERP platforms: e-Recettes DRGK, e-Recettes DRGPI, and ERP DGI.',
         'Implemented cross-platform modules: default taxation, charge sheets, user & privilege management, multi-tenant authentication.',
@@ -38,12 +56,10 @@ export const experiencesByLang: Record<Lang, ExperienceItem[]> = {
     },
     {
       company: 'Hologram Identification Service',
-      role: 'Full-Stack Developer Intern',
+      role: 'Laravel Backend Developer Intern',
       period: 'April 2023 - July 2023',
       highlights: [
-        'Designed and built the fiscal audit module end-to-end (Angular + Laravel) for DRGK and DGI.',
-        'Onboarded onto modular Angular architecture on high-volume ERP projects.',
-        'Developed RESTful Laravel APIs for fiscal audit and validation workflows.',
+        'Developed Laravel REST APIs for fiscal audits.',
       ],
     },
   ],

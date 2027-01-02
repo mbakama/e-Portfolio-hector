@@ -1,7 +1,7 @@
 <section id="parcours" class="conteneur section">
   <h2 class="titre titre-centre">{{ text().experienceTitle }}</h2>
   <p class="sous-titre">{{ text().experienceSubtitle }}</p>
-  <div class="mt-14 grid gap-[30px] md:grid-cols-2">
+  <div class="mt-14 grid gap-[30px] lg:grid-cols-3">
     @for (item of experiences(); track item.period) {
       <article class="flex flex-col gap-3 rounded-lg bg-white p-8 shadow-[0_10px_30px_rgba(11,21,48,0.07)]">
         <p class="text-sm text-[var(--pale)]">{{ item.period }}</p>
