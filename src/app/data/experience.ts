@@ -5,7 +5,7 @@ export const experiencesByLang: Record<Lang, ExperienceItem[]> = {
     {
       company: 'Hologram Identification Service',
       role: 'Développeur Full-Stack',
-      period: 'Début 2026 - Présent',
+      period: 'Décembre 2025 - Présent',
       highlights: [
         'Conception d\'APIs REST avec Laravel et FastAPI et de leurs interfaces Angular : contrôle fiscal, analyse de déclarations, gestion d\'exonérations.',
         'Maintenance du code existant et optimisation des requêtes SQL Server (indexation, partitionnement).',
@@ -15,7 +15,7 @@ export const experiencesByLang: Record<Lang, ExperienceItem[]> = {
     {
       company: 'Hologram Identification Service',
       role: 'Développeur Frontend Angular',
-      period: 'Juillet 2023 - Début 2026',
+      period: 'Juillet 2023 - Décembre 2025',
       highlights: [
         'Développement de modules Angular sur les plateformes ERP fiscales e-Recettes DRGK, e-Recettes DRGPI et ERP DGI.',
         'Implémentation de modules transverses : taxation d\'office, fiches de prise en charge, gestion utilisateurs & privilèges, authentification multi-tenant.',
@@ -36,7 +36,7 @@ export const experiencesByLang: Record<Lang, ExperienceItem[]> = {
     {
       company: 'Hologram Identification Service',
       role: 'Full-Stack Developer',
-      period: 'Early 2026 - Present',
+      period: 'December 2025 - Present',
       highlights: [
         'Design REST APIs with Laravel and FastAPI, along with their Angular interfaces: fiscal audit, tax declaration analysis, exemption management.',
         'Maintain existing code and optimize SQL Server queries (indexing, partitioning).',
@@ -46,7 +46,7 @@ export const experiencesByLang: Record<Lang, ExperienceItem[]> = {
     {
       company: 'Hologram Identification Service',
       role: 'Angular Frontend Developer',
-      period: 'July 2023 - Early 2026',
+      period: 'July 2023 - December 2025',
       highlights: [
         'Developed Angular modules across fiscal ERP platforms: e-Recettes DRGK, e-Recettes DRGPI, and ERP DGI.',
         'Implemented cross-platform modules: default taxation, charge sheets, user & privilege management, multi-tenant authentication.',
